@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>@EXTERNAL_NAME@</string>
+<key>CFBundleIdentifier</key><string>org.genmddj.@CHIP@@MAX_CLASS_SUFFIX@</string>
+<key>CFBundleName</key><string>@EXTERNAL_NAME@</string>
+<key>CFBundlePackageType</key><string>iLaX</string>
+<key>CFBundleSignature</key><string>max2</string>
+<key>CFBundleVersion</key><string>@PROJECT_VERSION@</string>
+<key>CFBundleShortVersionString</key><string>@PROJECT_VERSION@</string>
+</dict></plist>

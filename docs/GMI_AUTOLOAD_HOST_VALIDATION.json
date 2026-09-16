@@ -1,0 +1,31 @@
+{
+  "date": "2026-09-16",
+  "version": "0.1.8",
+  "host": {
+    "application": "Max",
+    "version": "9.1.4 (6cc4519e5c9)",
+    "architecture": "arm64"
+  },
+  "class": "genmddj.gmi.autoload1",
+  "startup_preset_count": 32,
+  "recalled_slot": 6,
+  "recalled_name": "BRASS1",
+  "checks": {
+    "external_folder_autoload": true,
+    "loadbang_presetlist_then_recall": true,
+    "all_18_parameter_messages_match_gmi": true,
+    "logical_operator_order": true,
+    "pan_omitted": true,
+    "metadata_and_completion": true
+  },
+  "result_sha256": "836cf10e8f4c9e117d386a3077bfee5196f898697f809eccf934eb676d26844a",
+  "binary_sha256": "063d59407a27e6f2dfd78496fe7972e5b3942f3f4c1e4f42c8a24236ae761598",
+  "source_sha256": {
+    "src/max_gmi.cpp": "7d17b884390b38264c6457b02ba122c66deaadf87d3724799583d29e703bbad7",
+    "src/GmiReader.cpp": "aaa1974755b5c1c9fc8a68866ac591e35767fda93eeff81c1e08a2c9231326ba",
+    "src/GmiReader.hpp": "12c69672a40c49b05eab78b3bf3b039067b99af0cbc4f18e93d043f57f9f7620",
+    "src/InstrumentBank.cpp": "6531757038c63be625a04cc8d36b2f146d4c6bab4d1f6b62cda3f98d1fe4db78",
+    "src/InstrumentBank.hpp": "64a1d3db44381175cc1cafbf596a8899be8a49a7b564a8c8d6b5fd7db8a3f064"
+  },
+  "scope": "Separate speaker-free test patch; no edits to the user patch. Standalone tests cover reload/failure cases. Interactive file chooser and full editor UI were not exercised."
+}

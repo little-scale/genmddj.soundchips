@@ -1,0 +1,24 @@
+{
+  "name": "genmddj.soundchips",
+  "displayname": "genmddj.soundchips",
+  "version": "0.1.8",
+  "description": "YM2612 and Genesis SN76489 audio externals plus a GMI preset reader for Max controls.",
+  "author": "little-scale",
+  "tags": [
+    "audio",
+    "synthesis",
+    "FM",
+    "Genesis",
+    "PSG"
+  ],
+  "max_version_min": "9.0.0",
+  "os": {
+    "macintosh": {
+      "min_version": "11.0",
+      "platform": [
+        "aarch64",
+        "x64"
+      ]
+    }
+  }
+}

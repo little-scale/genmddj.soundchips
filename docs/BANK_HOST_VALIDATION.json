@@ -1,0 +1,17 @@
+{
+  "date": "2026-09-16",
+  "version": "0.1.4",
+  "host": "Max 9.1.4, Apple silicon",
+  "class": "genmddj.ym2612.bank1~",
+  "scope": "Control/file operations and Max saved-attribute restoration; no audio playback in this bank test",
+  "bank_slots_saved": 34,
+  "bank_tokens_saved": 76,
+  "checks": {
+    "saved_edited_slot33_exact_export": true,
+    "saved_imported_slot34_exact_export": true,
+    "source_file_absent_during_reopen": true,
+    "channel_edits_restored": true,
+    "region_and_global_lfo_restored": true
+  },
+  "binary_sha256": "8b03115e09bfc5c95711fe0892fc4a972ba6709e373164bd5f4b7c22c207060a"
+}

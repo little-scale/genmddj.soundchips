@@ -1,0 +1,4 @@
+# Preserve upstream snapshots byte-for-byte, including original whitespace.
+vendor/** -whitespace linguist-vendored
+reference/** -whitespace linguist-vendored
+*.gmi binary

@@ -1,0 +1,92 @@
+{
+  "date": "2026-09-16",
+  "source_directory": "/private/tmp/genmddj-portable-player/user-tools/portable-player",
+  "source_commit": "f09b4ab978d9e5f8ba78ecb1879f49f4bb44bfdf",
+  "status": "Unmodified native source snapshot used by the implemented Max externals. The player scheduler is excluded.",
+  "files": [
+    {
+      "path": "reference/portable-player/COMMAND_CONFORMANCE.md",
+      "sha256": "7f00f1d42aef96ddf5ebb066d5f3ff86c759edfd26c0c924bfd17c1945638090"
+    },
+    {
+      "path": "reference/portable-player/CHIP_EMULATION_HANDOVER.md",
+      "sha256": "096a7b605a71945905f6f7f758476d9d8fbcffa71a73caa92c2da899fcad1b65"
+    },
+    {
+      "path": "reference/portable-player/PROVENANCE.md",
+      "sha256": "c9e7deafa6dabe89b4ad0f29dfce6a137c03a61cd5cb80e92fa98133b3a0df1b"
+    },
+    {
+      "path": "reference/portable-player/FIDELITY.md",
+      "sha256": "f718c370e050817ce9ee28c741f8585d3f159d61322d3758b39751e3c0b84ed8"
+    },
+    {
+      "path": "reference/portable-player/include/gmdj/ym2612.h",
+      "sha256": "6b36ff5befd0af713b858df2b8310e41a06afb64d93d0559477e2f60a61a63be"
+    },
+    {
+      "path": "reference/portable-player/include/gmdj/sn76489.h",
+      "sha256": "ff2617bf0068814178c0c0c34fb33dd270b0796e37e8514724a231830f217e03"
+    },
+    {
+      "path": "reference/portable-player/src/ym2612.c",
+      "sha256": "16829ff0599daffc86c4185e94953f5e2c4c571e1c87167183e23ccf1bd9fd3c"
+    },
+    {
+      "path": "reference/portable-player/src/sn76489.c",
+      "sha256": "6282b43f0b822b77784bc1aa0091fa0d0abe013f7a0d3da763c3d8590ec785f8"
+    },
+    {
+      "path": "reference/portable-player/src/ym2612_tables.inc",
+      "sha256": "ba61eeb861f0dd13af108ced45b4bad0e0b06d8222d4af4ed7f8280eb6a6dd5a"
+    },
+    {
+      "path": "reference/portable-player/tests/test_ym2612.c",
+      "sha256": "930a6ab3f91b21e447152babb64cd990b4837215535fc9990ea18be87677291f"
+    },
+    {
+      "path": "reference/portable-player/tests/test_sn76489.c",
+      "sha256": "a50828d5d1e012236fc4554db429f9bc08fe321c71bd864fc543e2185b538fe6"
+    },
+    {
+      "path": "reference/portable-player/tools/make_ym2612_tables.py",
+      "sha256": "aba75d21a177dbe40761781226455f4c45095df21f3b568c16f5276901d0d758"
+    },
+    {
+      "path": "reference/portable-player/tools/ym_native_trace.c",
+      "sha256": "4cf1a9263b654a605b0a6cf26fd5cb54d940590e65e039b2e52a7d4e68fa3bbe"
+    },
+    {
+      "path": "reference/portable-player/tools/psg_native_trace.c",
+      "sha256": "635fd67287a55ba0b1b63d29e8dcec4000570465121d6593f0bef57a23ccd892"
+    },
+    {
+      "path": "reference/portable-player/tools/run_ym_native_diff.py",
+      "sha256": "0cb1666a0181710187a0ad39f8547479fb8d4a877adf4d0eec3a572944318277"
+    },
+    {
+      "path": "reference/portable-player/tools/run_psg_native_diff.py",
+      "sha256": "b3c516efeb2c050d841fde6e046b9ea79b3e4805353610768bd4cdce0a9eb3e0"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/01 piano1.gmi",
+      "source_path": "/private/tmp/genmddj-portable-player/instrument-patches/01 piano1.gmi",
+      "sha256": "529c977cacc20bf7a6bf40cc95a62a231701d3cf278450edd64cd3ee8318a1a7"
+    },
+    {
+      "path": "reference/portable-player/tests/test.h",
+      "source_path": "/private/tmp/genmddj-portable-player/user-tools/portable-player/tests/test.h",
+      "sha256": "8f3b2e470b92dddfd120a66cbcd98ca09358371b6799705dbee41522ff07bf60"
+    },
+    {
+      "path": "src/resampler_table.inc",
+      "source_path": "/private/tmp/genmddj-portable-player/user-tools/portable-player/src/resampler_table.inc",
+      "sha256": "e27e1cfa96782168b0cabfe14ae7014c5e556b99f23a33924e29a0dbfa523cc6"
+    },
+    {
+      "path": "scripts/make_resampler_table.py",
+      "source_path": "/private/tmp/genmddj-portable-player/user-tools/portable-player/tools/make_resampler_table.py",
+      "sha256": "82f3fac34fc98fc2ce58bb53856ddf842352acaba33de618561a7d83f10c2261"
+    }
+  ]
+}

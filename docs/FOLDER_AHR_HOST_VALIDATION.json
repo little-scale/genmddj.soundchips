@@ -1,0 +1,55 @@
+{
+  "date": "2026-09-16",
+  "version": "0.1.8",
+  "host": "Max 9.1.4 / Apple silicon",
+  "class_suffix": ".folderahr2",
+  "checks": {
+    "factory_folder_discovery": true,
+    "natural_folder_order": true,
+    "legacy_bank_migration": true,
+    "native_bank_save_reopen_without_source_folder": true,
+    "pan_preserved_on_recall_and_reopen": true,
+    "native_envelope_save_reopen": true,
+    "gmi_silent_multislider_population": true,
+    "manual_apply_matches_brass1_on_six_channels": true
+  },
+  "audio": {
+    "format": "float32",
+    "channels": 5,
+    "sample_rate": 48000,
+    "frames": 33280,
+    "active_rms": [
+      0.9236432087337603,
+      0.3029722087651856,
+      0.3029722087651856,
+      0.3029722087651856,
+      0.1953926286207659
+    ],
+    "tail_rms": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mix_vs_stems_max_error": 8.940696716308594e-08,
+    "speaker_connection": false
+  },
+  "artifact_sha256": {
+    "psg-ahr.wav": "cfce9a115af3a5a2e25fd5770a01e0180152e3c98a5fcc6d2ebf765dc7a90d4e",
+    "folder-ahr-test.maxpat": "48047ea9ef168200641a1dfa9459fe44619cb9fd2b5c0b96416a4ed646bafe65",
+    "folder-ahr-reopen.maxpat": "9651a016dc2f49794444f798528b31ae8c750f023e3ac415b8309e2b986a1d2f",
+    "ym-before.gmpreset": "552bd7afcca0aec3f47edfaa2ea47ee7896398a1bef14f0fca128cadbcb977dc",
+    "ym-after.gmpreset": "552bd7afcca0aec3f47edfaa2ea47ee7896398a1bef14f0fca128cadbcb977dc",
+    "psg-after.gmpreset": "bdcada3e814ca2d61fa26b7afdcc4fad0a303af9f1b4637442fd39c2188bd48d",
+    "gmi-slider-test.maxpat": "40b08b12e65a6ebc5941362a63a7177a7f952fbea2488ec999c165f4690ce9d0",
+    "slider-before.gmpreset": "5da5d2e89c7782e5dc6b06f271c8a91977f99b74fff20ceaaaecff58785e0244",
+    "slider-after.gmpreset": "45af5cf475eb638543e0711d644acdf2f9035a71070e4842553636a695385566"
+  },
+  "binary_sha256": {
+    "genmddj.ym2612.folderahr2~": "1d17ecb85ba7408b562d3bd5fab4c5fae41652f53a1a2f39b2d6f71e013bc207",
+    "genmddj.sn76489.folderahr2~": "90b9590df6524f0cee4f396589692fe115ab1b855357aba9844b0a2ba8ed505f",
+    "genmddj.gmi.folderahr2": "b2ab6d53f387e74013ce418d0bc3372b1ec24b05c7234b1fd661c04d66fe0ecd"
+  },
+  "scope": "Live Max patch save/reopen, folder discovery, legacy migration, PSG five-output recording, and GMI example silent population/manual APPLY. Timing accuracy and error cases remain standalone-test coverage. File chooser and Intel Max runtime not exercised."
+}

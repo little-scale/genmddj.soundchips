@@ -1,0 +1,133 @@
+{
+  "source": "GENMDDJ instrument-patches, filename order; factory names normalized from filenames as in tools/makeinstruments.py. Original source files remain unchanged.",
+  "files": [
+    {
+      "path": "reference/genmddj/instrument-patches/01 piano1.gmi",
+      "sha256": "529c977cacc20bf7a6bf40cc95a62a231701d3cf278450edd64cd3ee8318a1a7"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/02 piano2.gmi",
+      "sha256": "32f3181c8879c21aa8b1dfd704041f7899ed5fb2d3e97ebba3f797784f3454d2"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/03 piano3.gmi",
+      "sha256": "5fd8bfbe3f6a25e94e1e5be61dab2163210f3a7a33fcf322ad410c0a828a64dd"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/04 clav.gmi",
+      "sha256": "308df307e7703344eb96a1e00f27600867b01c5443c73680a0e6bcec838e502d"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/05 crystal1.gmi",
+      "sha256": "699a3ecc5f5f6acff1e70612d8001477ea366726da4b6d2d0a4952ebee96df07"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/06 crystal2.gmi",
+      "sha256": "33633117e7cdad0d816ab5861aeb991a71818a761fd7fb88374ac0b056ce39a3"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/07 brass1.gmi",
+      "sha256": "be8da086a97eef6ab76b3aaf0734c815a0ea1294267352376b25a446cfa70ca1"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/08 brass2.gmi",
+      "sha256": "eb182c9d287c9b041566988b40c8d068b9824756054433f8de8476c9dbf88982"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/09 brass3.gmi",
+      "sha256": "2751ce5f230de6a2c00c0a17d77b68f886e808828f96a82e2a44c29bf74d251d"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/10 harpsico.gmi",
+      "sha256": "da3aebc4b57de2a84cc2cb4dbc7d4414bf856cb8bfd25ffab1f954161b1c035d"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/11 lead1.gmi",
+      "sha256": "1b123bd370f9a6098f83221daf8825025297d19c922de3404ce1fc74edcf340c"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/12 lead2.gmi",
+      "sha256": "9fd1cde5860dbfb976ed33a97bdf36e09ad2949a404a32284024eb57cb8df758"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/13 lead3.gmi",
+      "sha256": "abbe228db2e75016cfb02460ee4782c0ea5c181fb1003c3ef91e561b801640d5"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/14 marimba.gmi",
+      "sha256": "f7c4f7beb7f197c5c82a54f867172a4952ad7882184105abdb951f0c3f64c83b"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/15 marimba2.gmi",
+      "sha256": "554be5ab5aed6719de9efcf480a981f9a54f51d6f8118510d4c1043f89a5a8cb"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/16 marimba3.gmi",
+      "sha256": "f2f3d70ee51cf39382ec95dee9a88e70b59d6497bac550b89bf525996b71e9b1"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/17 bass1.gmi",
+      "sha256": "28496eec85605d8b69e4f5cc789eeff695ab5fe8d1b04d6392b0462f27dd99b3"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/18 bass2.gmi",
+      "sha256": "25a5a7262bb7ef075a416d6703be398c79ed89b2d433fe156c18cdaf2aef1abd"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/19 bass3.gmi",
+      "sha256": "9c4bff75c3dd4ca48962e0a5a80d604a59bb420152178bf81c7b1f5151470014"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/20 bass4.gmi",
+      "sha256": "431824985b39a0d808348091bf02db0ff54067282a798858f5c1b28b4963c935"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/21 bass5.gmi",
+      "sha256": "c168dd54729025a2c4129821f2ef83bd45d6e06a69e4534a36b94acc38516f4d"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/22 organ1.gmi",
+      "sha256": "c3f5a2986b5e4018d5673cbab0acfa2a20e4dcd5a0dcb56cae36dcfe46741de3"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/23 organ2.gmi",
+      "sha256": "ca909b2b5e191f09ba77b46bdd1eab063b375214ee3625a7e0fe3f9ef1d8d273"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/24 pluck1.gmi",
+      "sha256": "c882de98229e9f43284e716aa41a28ae5b17ef2374f8e58357490107313be2c0"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/25 pluck2.gmi",
+      "sha256": "57774b7228051f9cde1a069f1bd7c4010887dae92db96ab0fa9ccceefcf4deaf"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/26 pluck3.gmi",
+      "sha256": "b736c712b4ed6bf7f763c21007cab2e98fae9cc0e73f18d5009320dc0533b3ab"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/27 pluck4.gmi",
+      "sha256": "1ac0bce05ce4e6ad4e9bfea1278b8405f55ed90056cba1062a9427f188b774f5"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/28 pluck6.gmi",
+      "sha256": "6043f649f3f6c9463d3f4ca684a0380b3593a57472b4297cc4ed0bb3b804a201"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/29 rounded.gmi",
+      "sha256": "dfb4fa37d3ba361e4387054e83550a0bc32be583f0ca6b93ec47cc8a3f632bd2"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/30 snare.gmi",
+      "sha256": "573ca749d59e8fd7578ea6a04f1011eedd3002cdb54e57f328f43297eb8c6061"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/31 hat.gmi",
+      "sha256": "68119eb878c3cff1284b30d5bb21d088608a595b227b6202bf6645d7d0043559"
+    },
+    {
+      "path": "reference/genmddj/instrument-patches/32 cowb.gmi",
+      "sha256": "234fedba7d851cdea27f6640049eb310d1af6b4686d078fd2495724396aa7e27"
+    }
+  ]
+}
