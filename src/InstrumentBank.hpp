@@ -5,8 +5,9 @@
 
 namespace genmddj::soundchips {
 struct Instrument {
+ // Split packed AM/SSG bytes at the file boundary. Embedded Max banks
+ // retain the existing 64-byte AM-only record plus four independent nibbles.
  std::array<uint8_t,64> record{};
- // GMI has no SSG-EG fields. Retain them in the internal bank and Max patch.
  std::array<uint8_t,4> ssg{}; // logical operator order
  static Instrument fromGmi(const std::vector<uint8_t>& bytes);
  std::vector<uint8_t> gmi() const;

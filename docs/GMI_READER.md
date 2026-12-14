@@ -43,7 +43,9 @@ Channel parameters have one integer. Operator parameters have four integers in *
 | `attack`, `decay`, `sustainrate` | Four each | 0–31 |
 | `release`, `sustainlevel` | Four each | 0–15 |
 | `amenable` | Four | 0–1 |
-| `ssg.hold`, `ssg.alternate`, `ssg.invert`, `ssg.enable` | Four each | Always zero: GMI has no SSG-EG fields |
+| `ssg.hold`, `ssg.alternate`, `ssg.invert`, `ssg.enable` | Four each | 0–1, decoded per operator; all zero for older AM-only files |
+
+For example, an OP2 byte of `A1` hex sets AM, SSG enable and alternate on OP2. Hold and invert are off. The reader sends every flag on each recall, so applying an older patch clears a previous patch's SSG-EG.
 
 Pan is deliberately omitted. Tracker-only fields are not emitted. There is no conversion to normalized slider values or milliseconds. The reader does not know which YM channel or instance the patch controls.
 
@@ -73,6 +75,6 @@ genmddj.ym2612~
 
 Connect each route outlet to its matching control and parameter message. The `setlist` message updates a multislider without output, so reading a file can populate the interface silently. Manual slider edits still send their values. Bang a populated multislider to apply its displayed list. See the [Cycling '74 multislider reference](https://docs.cycling74.com/reference/multislider/) for these UI messages.
 
-Open `examples/gmi-controls.maxpat` or `help/genmddj.gmi.maxhelp` for all fields wired to four-operator controls and scalar sliders. Click `preset 0` (or read a file), then click APPLY to send the displayed instrument to all six channels. APPLY becomes available after a successful load. Pan, pitch and gates remain independent. There is no speaker connection. The complete interface includes AM, AMS/FMS and SSG reset controls so applying it matches a normal instrument recall. Applying a subset only edits that subset.
+Open `examples/gmi-controls.maxpat` or `help/genmddj.gmi.maxhelp` for all fields wired to four-operator controls and scalar sliders. Click `preset 0` (or read a file), then click APPLY to send the displayed instrument to all six channels. APPLY becomes available after a successful load. Pan, pitch and gates remain independent. There is no speaker connection. The complete interface includes AM, AMS/FMS and SSG-EG controls so applying it matches a normal instrument recall. Applying a subset only edits that subset.
 
 This object does not automatically load the instrument into a YM bank, create a note, or capture current YM edits. Its output describes the file. A later bang repeats that file's values rather than reading current slider or YM state.

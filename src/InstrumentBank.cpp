@@ -9,6 +9,7 @@
 namespace genmddj::soundchips {
 namespace {
 constexpr int logical[]={0,2,1,3}; // GMI OP1,OP3,OP2,OP4 -> logical order
+constexpr int amOffset(int slot){return 8+slot*10+5;} // relative to the 64-byte record
 constexpr P fields[]={P::Multiple,P::Detune,P::TL,P::RateScale,P::Attack,P::AM,P::Decay,P::SustainRate,P::Release,P::SustainLevel};
 constexpr int maxima[]={15,7,127,3,31,1,31,31,15,15};
 constexpr P ssgFields[]={P::SSGHold,P::SSGAlternate,P::SSGInvert,P::SSGEnable};
@@ -43,11 +44,27 @@ void Instrument::validate() const {
 }
 Instrument Instrument::fromGmi(const std::vector<uint8_t>& bytes){
  const std::string magic="GMDJINS1";if(bytes.size()!=72||!std::equal(magic.begin(),magic.end(),bytes.begin()))throw std::runtime_error("expected a 72-byte GMDJINS1 .gmi file");
- Instrument i;std::copy_n(bytes.begin()+8,64,i.record.begin());i.validate();return i;
+ Instrument i;std::copy_n(bytes.begin()+8,64,i.record.begin());
+ for(int slot=0;slot<4;++slot){
+  auto& packed=i.record[amOffset(slot)];
+  const int shape=packed>>4;
+  if(shape!=0&&shape<8)throw std::runtime_error("invalid GMI SSG-EG shape (expected off or 8-F)");
+  i.ssg[logical[slot]]=uint8_t(shape);
+  packed&=0x0f; // validate() still rejects reserved bits 1..3 in the AM field.
+ }
+ i.validate();return i;
 }
 std::vector<uint8_t> Instrument::gmi() const {
- validate();if(std::any_of(ssg.begin(),ssg.end(),[](uint8_t v){return v!=0;}))throw std::runtime_error("GMI cannot store SSG-EG settings; keep this preset embedded in the Max patch or clear its SSG flags before export");
- std::vector<uint8_t> bytes={'G','M','D','J','I','N','S','1'};bytes.insert(bytes.end(),record.begin(),record.end());return bytes;
+ validate();
+ std::vector<uint8_t> bytes={'G','M','D','J','I','N','S','1'};
+ const auto header=bytes.size();
+ bytes.insert(bytes.end(),record.begin(),record.end());
+ for(int slot=0;slot<4;++slot){
+  const auto shape=ssg[logical[slot]];
+  if(shape!=0&&shape<8)throw std::runtime_error("GMI cannot retain disabled SSG-EG flags: enable SSG or clear hold/alternate/invert on OP"+std::to_string(logical[slot]+1));
+  bytes[header+amOffset(slot)]|=uint8_t(shape<<4);
+ }
+ return bytes;
 }
 std::string Instrument::name() const {
  std::string s;for(int i=54;i<62;++i)s+=record[i]>=32&&record[i]<127?char(record[i]):' ';

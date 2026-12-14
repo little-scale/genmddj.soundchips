@@ -79,7 +79,7 @@ Folder GMI files load in natural alphanumeric order into consecutive slots from 
 
 **Upgrading from 0.1.4:** saved banks migrate automatically; reduce the slot argument in existing numeric preset messages by one. Channel numbers remain unchanged.
 
-Open `examples/instrument-bank.maxpat` or see [factory slot numbers](docs/FACTORY_INSTRUMENTS.md). GMI tracker metadata is retained but not played. SSG-EG settings save in the bank/Max patch; GMI export reports an error if the slot uses them.
+Open `examples/instrument-bank.maxpat` or see [factory slot numbers](docs/FACTORY_INSTRUMENTS.md). GENMDDJ FM patches carry per-operator AM and SSG-EG (off or shapes 8–F) through import, recall and export. Older patches turn SSG-EG off. Tracker metadata is retained but not played.
 
 ## GMI files into sliders
 

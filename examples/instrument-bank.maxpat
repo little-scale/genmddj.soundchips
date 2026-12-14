@@ -318,7 +318,7 @@
             1005,
             65
           ],
-          "text": "Edit file paths before clicking. Imports also search Max\u2019s search path. Import fills a slot; preset recalls it.\nImports/exports report success in the Max Console. SSG-EG settings stay in the bank but cannot be exported as GMI.",
+          "text": "Edit file paths before clicking. Imports also search Max\u2019s search path. Import fills a slot; preset recalls it.\nGMI supports SSG-EG off and shapes 8\u2013F. Check the Max Console for import/export results.",
           "textcolor": [
             0.85,
             0.88,

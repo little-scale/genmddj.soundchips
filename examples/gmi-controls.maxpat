@@ -1782,7 +1782,7 @@
             1180,
             55
           ],
-          "text": "Preset/read/bang updates displays silently. APPLY and slider edits send native integer controls.\nGMI files beside the external autoload in natural filename order from slot 0. Reloadbank rescans. SSG flags load as zero.",
+          "text": "Preset/read/bang updates displays silently. APPLY and slider edits send native integer controls.\nGMI files beside the external autoload from slot 0. Reloadbank rescans. Older patches clear SSG-EG.",
           "textcolor": [
             0.85,
             0.88,
