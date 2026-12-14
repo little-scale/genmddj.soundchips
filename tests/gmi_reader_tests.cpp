@@ -24,8 +24,19 @@ int main(){try{
  check(find("tl")==std::vector<int>({30,31,32,33}),"unscaled base TL values");
  check(find("algorithm")==std::vector<int>({2}),"scalar channel settings");
  for(const auto& m:messages){check(m.name!="pan","pan omitted");check(m.values.size()==1||m.values.size()==4,"tagged message shape");}
- check(find("ssg.enable")==std::vector<int>({0,0,0,0}),"clear unrepresented SSG");
+ check(find("ssg.enable")==std::vector<int>({0,0,0,0}),"legacy patch has SSG off");
  auto snapshot=reader.instrument().gmi();
+ // Literal file offsets, independent of our encoder. File order: OP1, OP3, OP2, OP4.
+ auto packed=snapshot;
+ packed[21]=0x91;packed[31]=0xc1;packed[41]=0xa0;packed[51]=0;
+ write(packed);reader.read(path.string());messages=reader.parameters();
+ check(find("amenable")==std::vector<int>({1,0,1,0}),"AM independent of SSG");
+ check(find("ssg.enable")==std::vector<int>({1,1,1,0}),"SSG enable in logical order");
+ check(find("ssg.hold")==std::vector<int>({1,0,0,0}),"SSG hold");
+ check(find("ssg.alternate")==std::vector<int>({0,1,0,0}),"SSG alternate on OP2");
+ check(find("ssg.invert")==std::vector<int>({0,0,1,0}),"SSG invert on OP3");
+ write(snapshot);reader.read(path.string());messages=reader.parameters();
+ for(const auto& m:messages)if(m.name.find("ssg.")==0)check(m.values==std::vector<int>({0,0,0,0}),"legacy patch clears all SSG flags");
  for(int size:{0,71,73}){auto bytes=snapshot;bytes.resize(size);write(bytes);rejects([&]{reader.read(path.string());});check(reader.instrument().gmi()==snapshot,"failed load preserves data");}
  auto invalid=snapshot;invalid[18]=128;write(invalid);rejects([&]{reader.read(path.string());});
  rejects([&]{reader.read((scratch.path/"missing.gmi").string());});

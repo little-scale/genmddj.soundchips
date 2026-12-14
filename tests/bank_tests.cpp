@@ -11,6 +11,21 @@ using namespace genmddj::soundchips;
 static void check(bool ok,const char* what){if(!ok)throw std::runtime_error(what);}
 template<class F> static void rejects(F f,const char* what){bool bad=false;try{f();}catch(const std::exception&){bad=true;}check(bad,what);}
 static void submit(MaxControls& c,std::initializer_list<std::string> w){check(c.submit(c.audio.parse(w)),"message rejected");c.audio.flush();}
+static std::vector<double> renderCarrier(uint8_t shape,bool raw){
+ MaxControls voice(Chip::YM);voice.audio.prepare(48000,nullptr);
+ auto patch=InstrumentBank::empty();
+ // Algorithm 0, OP4 is the only carrier. The same note should sound identical
+ // through a packed GMI or an explicit channel 1 OP4 register write ($9C).
+ patch.record[38]=1;patch.record[42]=31;patch.record[44]=22;patch.record[47]=7;
+ auto bytes=patch.gmi();if(!raw)bytes[51]=uint8_t(shape<<4);
+ voice.importInstrument(0,bytes);check(voice.recall(1,0),"carrier recall");
+ if(raw)submit(voice,{"write","0","156",std::to_string(shape)});
+ submit(voice,{"midinote","1","60","127"});
+ std::vector<std::vector<double>> out(voice.audio.outputs(),std::vector<double>(8192));
+ std::vector<double*> channels;for(auto& samples:out)channels.push_back(samples.data());
+ voice.audio.process(nullptr,channels.data(),8192);
+ return out[2]; // clean channel 1, left
+}
 static const std::string folder=std::string(BANK_SOURCE_DIR)+"/presets/ym2612/factory";
 struct TestControls:MaxControls {explicit TestControls(Chip chip):MaxControls(chip){if(chip==Chip::YM)readBank(folder);}};
 int main(){try{
@@ -67,14 +82,46 @@ int main(){try{
  TestControls independent(Chip::YM);check(independent.instrumentList().size()==32,"banks independent between instances");
  c.importInstrument(0,meta);check(independent.exportInstrument(0)!=meta,"factory slot override local to object");
  submit(c,{"ch","3","op","2","ssg.enable","1"});c.storeInstrument(3,35);
- rejects([&]{c.exportInstrument(35);},"GMI export refuses unrepresentable SSG settings");
+ auto enabled=edited;enabled[41]|=0x80;
+ check(c.exportInstrument(35)==enabled,"OP2 SSG enable packed without changing AM or tracker metadata");
  auto state=c.bankState();MaxControls restored(Chip::YM);check(restored.restoreBank(state),"embedded state restore");restored.audio.flush();
  check(restored.bankState()==state,"full bank and channel state round trip");check(restored.exportInstrument(33)==meta,"embedded import independent of disk");
+ check(restored.exportInstrument(35)==enabled,"embedded SSG preset exports after reopen");
  check(restored.get("ch3.op2.ssg.enable")==1&&restored.get("ch3.op2.attack")==19,"edited channel and SSG restored");
  restored.audio.ymState(s);for(int ch=0;ch<6;++ch)check(!s.channels[ch].operators[3].key_on,"reopen starts with gates off");
  check(restored.recall(4,35),"stored SSG preset recall");restored.audio.flush();check(restored.get("ch4.op2.ssg.enable")==1,"bank retains SSG");
  check(restored.recall(4,2),"ordinary GMI recall");restored.audio.flush();check(restored.get("ch4.op2.ssg.enable")==0,"GMI recall clears stale SSG");
+ // Exercise every native shape, both AM values, all four operators and both YM ports.
+ {
+  MaxControls voices(Chip::YM);
+  const int offsets[]={21,41,31,51}; // logical OP1..4 in a 72-byte file
+  for(int n=0;n<18;++n){
+   auto bytes=meta;bytes[11]=3;
+   for(int op=0;op<4;++op){
+    int k=(n+5*op)%18;
+    bytes[offsets[op]]=uint8_t((k<2?0:((7+k/2)<<4))|(k&1));
+   }
+   voices.importInstrument(0,bytes);check(voices.recall(0,0),"SSG broadcast");
+   voices.audio.flush();voices.audio.ymState(s);
+   for(const auto& ch:s.channels)for(int op=0;op<4;++op){
+    auto value=bytes[offsets[op]];const auto& native=ch.operators[op];
+    check(native.ssg_eg==(value>>4)&&native.amplitude_modulation==(value&1),"packed GMI reaches the correct YM operator");
+   }
+   voices.storeInstrument(5,1);check(voices.exportInstrument(1)==bytes,"SSG capture and file round trip");
+  }
+ }
+ auto shaped=renderCarrier(10,false);
+ check(shaped==renderCarrier(10,true),"SSG GMI audio matches direct register write");
+ check(shaped!=renderCarrier(0,false),"SSG GMI audibly changes the carrier envelope");
+ // Max can keep disabled shape bits, but the tracker has no such file state.
+ auto dormant=InstrumentBank::piano();dormant.ssg[2]=3;
+ check(Instrument::fromHex(dormant.hex()).ssg==dormant.ssg,"embedded dormant SSG flags preserved");
+ rejects([&]{dormant.gmi();},"reject lossy export of dormant SSG flags");
  // Malformed input never damages an existing slot or a previously saved bank.
+ for(int value:{0x02,0x84,0xf8,0x10,0x71}){
+  auto bad=meta;bad[31]=uint8_t(value);
+  rejects([&]{c.importInstrument(33,bad);},"reject reserved AM bits and invalid shapes");
+ }
  for(int size:{0,8,71,73}){auto bad=meta;bad.resize(size);rejects([&]{c.importInstrument(33,bad);},"bad GMI length");}
  for(auto [offset,value]:std::vector<std::pair<int,int>>{{0,0},{8,1},{9,8},{8+10,128},{8+12,32}}){auto bad=meta;bad[offset]=uint8_t(value);rejects([&]{c.importInstrument(33,bad);},"GMI magic type and native ranges validated");}
  check(c.exportInstrument(33)==meta,"invalid imports leave existing slot intact");

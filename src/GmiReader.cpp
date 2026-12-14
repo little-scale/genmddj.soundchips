@@ -43,9 +43,13 @@ std::vector<InstrumentParameter> GmiReader::parameters() const {
   for(int op=0;op<4;++op)p.values.push_back(i.record[8+order[op]*10+field]);
   result.push_back(std::move(p));
  }
- // GMI has no SSG-EG data. Explicit zeros permit complete instrument application
- // without retaining an earlier sound's SSG settings. Pan is deliberately absent.
- for(const auto* name:{"ssg.hold","ssg.alternate","ssg.invert","ssg.enable"})result.push_back({name,{0,0,0,0}});
+ // Always emit all flags, including zeros when a legacy patch replaces an SSG patch.
+ const char* flags[]={"ssg.hold","ssg.alternate","ssg.invert","ssg.enable"};
+ for(int bit=0;bit<4;++bit){
+  InstrumentParameter p{flags[bit],{}};
+  for(auto shape:i.ssg)p.values.push_back((shape>>bit)&1);
+  result.push_back(std::move(p));
+ }
  return result;
 }
 }

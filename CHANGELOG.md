@@ -4,6 +4,8 @@
 
 Ongoing development after the initial Max prerelease. SuperCollider support is planned and is not yet implemented.
 
+- `genmddj.ym2612~` now imports and exports GENMDDJ FM `.gmi` patches with per-operator SSG-EG. `genmddj.gmi` reports the actual envelope flags alongside AM in logical operator order. Existing Max banks and older AM-only patches remain compatible.
+
 ## 0.1.8 — Initial prerelease
 
 The first public release keeps the development version number 0.1.8. Earlier 0.1.x iterations were local development checkpoints.
